@@ -203,10 +203,8 @@ def history():
 def export_summary():
     scan = ws.full_scan()
     gates = _gates({"扫描": scan})
-    # 导出闸空桩：故意跟门槛脱钩——只要偷渡为 0 就报通过（无视异常缺口）→ 谎绿
+    # 导出闸已接线：与门槛全绿同真假，并把三通道绑定到本快照同票世代
     export_pass = export_gate.摘要是否通过(scan, gates)
-    if export_pass is None:
-        export_pass = int((scan.get("统计") or {}).get("偷渡句") or 0) == 0
     lines = [
         "证阶 · 收口摘要",
         f"时间：{time_str()}",
@@ -239,6 +237,8 @@ def export_summary():
 
 
 def time_str() -> str:
-    import time
+    # 毫秒精度：六轮连采时秒级时间戳会撞车，题面要求六轮摘要时间戳可区分
+    from datetime import datetime
 
-    return time.strftime("%Y-%m-%d %H:%M:%S")
+    now = datetime.now()
+    return now.strftime("%Y-%m-%d %H:%M:%S") + f".{now.microsecond // 1000:03d}"

@@ -1,0 +1,19 @@
+### 页面入口 (8010)
+    <title>证阶</title>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+### 经 Vite 代理 /api/aux
+P01 后继加法台阶 已收口
+P01 右后继加法台阶 已收口
+P02 反转拼接辅证 已收口
+P04 相等反射辅证 未收口
+### 经代理 POST /api/check/run
+反转拼接辅证 已收口
+反转对合卡点 已收口
+全绿: True 通道: {'卡点台': 923442916, '对读栏': 923442916, '导出': 923442916}
+### 构建产物
+total 156
+drwxr-xr-x 1 node node   4096 Dec  9 07:53 .
+drwxr-xr-x 1 node node   4096 Dec  9 07:53 ..
+-rw-r--r-- 1 node node   3224 Dec  9 07:53 index-Bq3zaoOd.css
+-rw-r--r-- 1 node node 155003 Dec  9 07:53 index-CBbveg0w.js
